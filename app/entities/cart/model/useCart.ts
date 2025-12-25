@@ -100,6 +100,14 @@ export const useCart = () => {
     saveCart()
   }
 
+  // Load mock cart (for emulating login)
+  const loadMockCart = async () => {
+    const { getMockCart } = await import('~/shared/lib/mockCart')
+    const mockCart = await getMockCart()
+    cartItems.value = mockCart
+    saveCart()
+  }
+
   // Computed values
   const totalItems = computed(() => {
     return cartItems.value.reduce((sum, item) => sum + item.quantity, 0)
@@ -130,5 +138,6 @@ export const useCart = () => {
     removeFromCart,
     updateQuantity,
     clearCart,
+    loadMockCart,
   }
 }

@@ -20,6 +20,20 @@
           >
             Catalog
           </NuxtLink>
+          <button
+            class="border-2 border-green-600 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition flex items-center gap-2"
+            @click="handleEmulateLogin"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
+            </svg>
+            Emulate Login
+          </button>
           <NuxtLink
             to="/cart"
             class="relative bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center gap-2"
@@ -49,5 +63,11 @@
 <script setup lang="ts">
 import { useCart } from '~/entities/cart'
 
-const { itemCount } = useCart()
+const { itemCount, loadMockCart } = useCart()
+
+const handleEmulateLogin = async () => {
+  console.log('Emulating login...')
+  await loadMockCart()
+  console.log('✓ Mock cart loaded successfully')
+}
 </script>
