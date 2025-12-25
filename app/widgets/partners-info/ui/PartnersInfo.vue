@@ -11,25 +11,19 @@
           <div class="bg-gray-800 rounded-lg p-6">
             <div class="text-4xl mb-4">🤝</div>
             <h3 class="text-xl font-semibold mb-2">Trusted Network</h3>
-            <p class="text-gray-400">
-              Join thousands of successful partners worldwide
-            </p>
+            <p class="text-gray-400">Join thousands of successful partners worldwide</p>
           </div>
 
           <div class="bg-gray-800 rounded-lg p-6">
             <div class="text-4xl mb-4">💰</div>
             <h3 class="text-xl font-semibold mb-2">Competitive Rates</h3>
-            <p class="text-gray-400">
-              Earn attractive commissions on every sale
-            </p>
+            <p class="text-gray-400">Earn attractive commissions on every sale</p>
           </div>
 
           <div class="bg-gray-800 rounded-lg p-6">
             <div class="text-4xl mb-4">📈</div>
             <h3 class="text-xl font-semibold mb-2">Growth Support</h3>
-            <p class="text-gray-400">
-              Access marketing tools and dedicated support
-            </p>
+            <p class="text-gray-400">Access marketing tools and dedicated support</p>
           </div>
         </div>
 
