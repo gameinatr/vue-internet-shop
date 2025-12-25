@@ -35,7 +35,7 @@ import { ProductCard } from '~/entities/product'
 
 const { data, isLoading, error } = useQuery({
   queryKey: ['products', 'recommended'],
-  queryFn: () => fetchProducts(10),
+  queryFn: () => fetchProducts(10, 0, true), // Enable delay for recommendations
 })
 
 const products = computed(() => data.value?.products)
