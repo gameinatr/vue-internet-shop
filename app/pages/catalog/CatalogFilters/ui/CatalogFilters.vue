@@ -41,23 +41,21 @@
     <!-- Price Range Filter -->
     <div class="mb-6">
       <h3 class="font-semibold text-gray-900 mb-3">Price Range</h3>
-      <div class="space-y-3">
-        <div class="flex gap-2">
-          <input
-            type="number"
-            placeholder="Min"
-            :value="filters.priceMin"
-            class="w-full px-3 py-2 border border-gray-300 rounded"
-            @input="updatePriceMin($event)"
-          />
-          <input
-            type="number"
-            placeholder="Max"
-            :value="filters.priceMax"
-            class="w-full px-3 py-2 border border-gray-300 rounded"
-            @input="updatePriceMax($event)"
-          />
-        </div>
+      <div class="flex gap-2">
+        <input
+          type="number"
+          placeholder="Min"
+          :value="filters.priceMin || ''"
+          class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          @input="debouncedUpdatePriceMin($event)"
+        />
+        <input
+          type="number"
+          placeholder="Max"
+          :value="filters.priceMax || ''"
+          class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          @input="debouncedUpdatePriceMax($event)"
+        />
       </div>
     </div>
 
@@ -93,6 +91,9 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
+let priceMinTimeout: ReturnType<typeof setTimeout> | null = null
+let priceMaxTimeout: ReturnType<typeof setTimeout> | null = null
+
 const hasActiveFilters = computed(() => {
   return (
     props.filters.categoryId !== undefined ||
@@ -108,23 +109,55 @@ const selectCategory = (id: number | undefined) => {
   })
 }
 
-const updatePriceMin = (event: Event) => {
-  const value = (event.target as HTMLInputElement).value
+const updatePriceMin = (value: string) => {
   emit('update:filters', {
     ...props.filters,
     priceMin: value ? Number(value) : undefined,
   })
 }
 
-const updatePriceMax = (event: Event) => {
-  const value = (event.target as HTMLInputElement).value
+const updatePriceMax = (value: string) => {
   emit('update:filters', {
     ...props.filters,
     priceMax: value ? Number(value) : undefined,
   })
 }
 
+const debouncedUpdatePriceMin = (event: Event) => {
+  const value = (event.target as HTMLInputElement).value
+  
+  if (priceMinTimeout) {
+    clearTimeout(priceMinTimeout)
+  }
+  
+  priceMinTimeout = setTimeout(() => {
+    updatePriceMin(value)
+  }, 2000)
+}
+
+const debouncedUpdatePriceMax = (event: Event) => {
+  const value = (event.target as HTMLInputElement).value
+  
+  if (priceMaxTimeout) {
+    clearTimeout(priceMaxTimeout)
+  }
+  
+  priceMaxTimeout = setTimeout(() => {
+    updatePriceMax(value)
+  }, 2000)
+}
+
 const resetFilters = () => {
+  // Clear any pending debounced updates
+  if (priceMinTimeout) {
+    clearTimeout(priceMinTimeout)
+    priceMinTimeout = null
+  }
+  if (priceMaxTimeout) {
+    clearTimeout(priceMaxTimeout)
+    priceMaxTimeout = null
+  }
+  
   emit('update:filters', {})
 }
 </script>

@@ -40,12 +40,11 @@ export const fetchProducts = async (options: FetchProductsOptions = {}): Promise
     params.append('categoryId', String(categoryId))
   }
   
-  if (priceMin !== undefined) {
-    params.append('price_min', String(priceMin))
-  }
-  
-  if (priceMax !== undefined) {
-    params.append('price_max', String(priceMax))
+  // Platzi API requires BOTH price_min and price_max to work correctly
+  // If only one is provided, use 1 for min (0 breaks the API!) or a high value for max
+  if (priceMin !== undefined || priceMax !== undefined) {
+    params.append('price_min', String(priceMin ?? 1))
+    params.append('price_max', String(priceMax ?? 999999))
   }
   
   const url = `https://api.escuelajs.co/api/v1/products/?${params.toString()}`
