@@ -3,8 +3,8 @@
     <div class="container mx-auto px-4">
       <h2 class="text-3xl font-bold mb-8 text-gray-900">Shop by Category</h2>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        <CategoryCard v-for="category in categories" :key="category.slug" :category="category" />
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <CategoryCard v-for="category in categories" :key="category.id" :category="category" />
       </div>
     </div>
   </section>

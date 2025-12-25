@@ -1,11 +1,14 @@
 export interface Category {
-  slug: string
+  id: number
   name: string
-  url: string
+  slug: string
+  image: string
+  creationAt: string
+  updatedAt: string
 }
 
 export const fetchCategories = async (): Promise<Category[]> => {
-  const response = await fetch('https://dummyjson.com/products/categories')
+  const response = await fetch('https://api.escuelajs.co/api/v1/categories')
   if (!response.ok) {
     throw new Error('Failed to fetch categories')
   }

@@ -24,7 +24,7 @@ import type { Category } from '~/shared/api'
 
 // Fetch categories on the server for SSR/SSG
 const { data: categories } = await useFetch<Category[]>(
-  'https://dummyjson.com/products/categories',
+  'https://api.escuelajs.co/api/v1/categories',
   {
     key: 'categories',
     // Cache for 1 hour

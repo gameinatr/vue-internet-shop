@@ -2,7 +2,7 @@
   <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition">
     <div class="aspect-square bg-gray-100 relative">
       <NuxtImg
-        :src="product.thumbnail"
+        :src="product.images[0]"
         :alt="product.title"
         class="w-full h-full object-cover"
         loading="lazy"
@@ -10,11 +10,8 @@
         height="300"
         format="webp"
       />
-      <div
-        v-if="product.discountPercentage"
-        class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold"
-      >
-        -{{ Math.round(product.discountPercentage) }}%
+      <div class="absolute top-2 left-2 bg-blue-500 text-white px-2 py-1 rounded text-xs font-semibold">
+        {{ product.category.name }}
       </div>
     </div>
     <div class="p-4">
@@ -23,10 +20,6 @@
       </h3>
       <div class="flex items-center gap-2 mb-2">
         <span class="text-lg font-bold text-gray-900">${{ product.price }}</span>
-        <div class="flex items-center text-sm text-yellow-500">
-          <span>⭐</span>
-          <span class="ml-1 text-gray-600">{{ product.rating }}</span>
-        </div>
       </div>
       <slot name="actions">
         <button

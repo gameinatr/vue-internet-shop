@@ -11,20 +11,61 @@
       </div>
       
       <div v-else class="space-y-2 max-h-64 overflow-y-auto">
+        <label class="flex items-center cursor-pointer hover:bg-gray-50 p-1 rounded">
+          <input
+            type="radio"
+            name="category"
+            :checked="!filters.categoryId"
+            class="text-blue-600 mr-2"
+            @change="selectCategory(undefined)"
+          />
+          <span class="text-gray-700 text-sm font-medium">All Categories</span>
+        </label>
         <label
           v-for="category in categories"
-          :key="category.slug"
+          :key="category.id"
           class="flex items-center cursor-pointer hover:bg-gray-50 p-1 rounded"
         >
-          <input type="checkbox" class="rounded text-blue-600 mr-2" />
+          <input
+            type="radio"
+            name="category"
+            :checked="filters.categoryId === category.id"
+            class="text-blue-600 mr-2"
+            @change="selectCategory(category.id)"
+          />
           <span class="text-gray-700 text-sm capitalize">{{ category.name }}</span>
         </label>
       </div>
     </div>
 
+    <!-- Price Range Filter -->
+    <div class="mb-6">
+      <h3 class="font-semibold text-gray-900 mb-3">Price Range</h3>
+      <div class="space-y-3">
+        <div class="flex gap-2">
+          <input
+            type="number"
+            placeholder="Min"
+            :value="filters.priceMin"
+            class="w-full px-3 py-2 border border-gray-300 rounded"
+            @input="updatePriceMin($event)"
+          />
+          <input
+            type="number"
+            placeholder="Max"
+            :value="filters.priceMax"
+            class="w-full px-3 py-2 border border-gray-300 rounded"
+            @input="updatePriceMax($event)"
+          />
+        </div>
+      </div>
+    </div>
+
     <!-- Reset Button -->
     <button
+      v-if="hasActiveFilters"
       class="w-full border border-gray-300 text-gray-700 py-2 rounded hover:bg-gray-50 transition"
+      @click="resetFilters"
     >
       Reset Filters
     </button>
@@ -34,9 +75,56 @@
 <script setup lang="ts">
 import type { Category } from '~/shared/api'
 
-interface Props {
-  categories?: Category[]
+export interface CatalogFilters {
+  categoryId?: number
+  priceMin?: number
+  priceMax?: number
 }
 
-defineProps<Props>()
+interface Props {
+  categories?: Category[]
+  filters: CatalogFilters
+}
+
+interface Emits {
+  (e: 'update:filters', filters: CatalogFilters): void
+}
+
+const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
+
+const hasActiveFilters = computed(() => {
+  return (
+    props.filters.categoryId !== undefined ||
+    props.filters.priceMin !== undefined ||
+    props.filters.priceMax !== undefined
+  )
+})
+
+const selectCategory = (id: number | undefined) => {
+  emit('update:filters', {
+    ...props.filters,
+    categoryId: id,
+  })
+}
+
+const updatePriceMin = (event: Event) => {
+  const value = (event.target as HTMLInputElement).value
+  emit('update:filters', {
+    ...props.filters,
+    priceMin: value ? Number(value) : undefined,
+  })
+}
+
+const updatePriceMax = (event: Event) => {
+  const value = (event.target as HTMLInputElement).value
+  emit('update:filters', {
+    ...props.filters,
+    priceMax: value ? Number(value) : undefined,
+  })
+}
+
+const resetFilters = () => {
+  emit('update:filters', {})
+}
 </script>

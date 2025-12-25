@@ -1,21 +1,30 @@
 <template>
   <button
-    class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg hover:border-blue-500 transition text-center"
+    class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg hover:border-blue-500 transition"
   >
-    <div class="text-3xl mb-2">{{ icon }}</div>
-    <h3 class="font-semibold text-gray-900 capitalize">{{ category.name }}</h3>
+    <div class="aspect-square bg-gray-100">
+      <NuxtImg
+        :src="category.image"
+        :alt="category.name"
+        class="w-full h-full object-cover"
+        loading="lazy"
+        width="200"
+        height="200"
+        format="webp"
+      />
+    </div>
+    <div class="p-4">
+      <h3 class="font-semibold text-gray-900 capitalize">{{ category.name }}</h3>
+    </div>
   </button>
 </template>
 
 <script setup lang="ts">
 import type { Category } from '~/shared/api'
-import { getCategoryIcon } from '~/shared/lib'
 
 interface Props {
   category: Category
 }
 
-const props = defineProps<Props>()
-
-const icon = computed(() => getCategoryIcon(props.category.slug))
+defineProps<Props>()
 </script>

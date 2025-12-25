@@ -28,7 +28,7 @@ export default defineNuxtConfig({
 
   // Configure image optimization
   image: {
-    domains: ['cdn.dummyjson.com'],
+    domains: ['i.imgur.com', 'api.escuelajs.co', 'placeimg.com'],
     format: ['webp', 'avif'],
   },
 

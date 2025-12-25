@@ -33,10 +33,13 @@ import { ProductCard } from '~/entities/product'
 // This component fetches data on the client side only
 // Recommended products are personalized per user and may take time to calculate
 
-const { data, isLoading, error } = useQuery({
+const { data: products, isLoading, error } = useQuery({
   queryKey: ['products', 'recommended'],
-  queryFn: () => fetchProducts(10, 0, true), // Enable delay for recommendations
+  queryFn: () =>
+    fetchProducts({
+      limit: 10,
+      offset: 0,
+      delay: true, // Enable delay for recommendations
+    }),
 })
-
-const products = computed(() => data.value?.products)
 </script>
