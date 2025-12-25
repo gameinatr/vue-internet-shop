@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-gray-50 flex flex-col">
     <Header />
 
-    <main class="container mx-auto px-4 py-8">
+    <main class="container mx-auto px-4 py-8 flex-1">
       <!-- Loading State -->
       <div v-if="isLoading" class="animate-pulse">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
