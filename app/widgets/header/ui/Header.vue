@@ -34,10 +34,10 @@
             </svg>
             Cart
             <span
-              v-if="totalItems > 0"
+              v-if="itemCount > 0"
               class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center"
             >
-              {{ totalItems }}
+              {{ itemCount }}
             </span>
           </NuxtLink>
         </nav>
@@ -49,5 +49,5 @@
 <script setup lang="ts">
 import { useCart } from '~/entities/cart'
 
-const { totalItems } = useCart()
+const { itemCount } = useCart()
 </script>

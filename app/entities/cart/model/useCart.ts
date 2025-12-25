@@ -32,10 +32,39 @@ export const useCart = () => {
     }
   }
 
-  // Add item to cart
+  // Add item to cart with availability check
   const addToCart = (product: Product, quantity: number = 1) => {
-    const existingItem = cartItems.value.find(item => item.product.id === product.id)
+    // Check if product has availability data
+    const availableQuantity = product.availableQuantity ?? 0
     
+    if (availableQuantity === 0) {
+      console.warn(`Cannot add ${product.title} - out of stock`)
+      return false
+    }
+    
+    const existingItem = cartItems.value.find(item => item.product.id === product.id)
+    const currentQuantityInCart = existingItem?.quantity ?? 0
+    const newTotalQuantity = currentQuantityInCart + quantity
+    
+    // Check if adding this quantity would exceed available stock
+    if (newTotalQuantity > availableQuantity) {
+      const canAdd = availableQuantity - currentQuantityInCart
+      if (canAdd > 0) {
+        console.warn(`Only ${canAdd} more available. Adding ${canAdd} instead of ${quantity}`)
+        if (existingItem) {
+          existingItem.quantity = availableQuantity
+        } else {
+          cartItems.value.push({ product, quantity: canAdd })
+        }
+        saveCart()
+        return true
+      } else {
+        console.warn(`Cannot add more ${product.title} - already have maximum available quantity in cart`)
+        return false
+      }
+    }
+    
+    // Add to cart normally
     if (existingItem) {
       existingItem.quantity += quantity
     } else {
@@ -43,6 +72,7 @@ export const useCart = () => {
     }
     
     saveCart()
+    return true
   }
 
   // Remove item from cart
@@ -75,6 +105,10 @@ export const useCart = () => {
     return cartItems.value.reduce((sum, item) => sum + item.quantity, 0)
   })
 
+  const itemCount = computed(() => {
+    return cartItems.value.length
+  })
+
   const totalPrice = computed(() => {
     return cartItems.value.reduce((sum, item) => sum + (item.product.price * item.quantity), 0)
   })
@@ -89,6 +123,7 @@ export const useCart = () => {
   return {
     cartItems: computed(() => cartItems.value),
     totalItems,
+    itemCount,
     totalPrice,
     isEmpty,
     addToCart,

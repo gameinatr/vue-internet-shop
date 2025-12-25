@@ -35,21 +35,27 @@
         </svg>
       </button>
 
-      <div class="flex items-center border border-gray-300 rounded-lg">
-        <button
-          class="px-3 py-1 hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          :disabled="item.quantity <= 1"
-          @click="decreaseQuantity"
-        >
-          -
-        </button>
-        <span class="px-4 py-1 border-x border-gray-300 min-w-[50px] text-center">{{ item.quantity }}</span>
-        <button
-          class="px-3 py-1 hover:bg-gray-100 transition"
-          @click="increaseQuantity"
-        >
-          +
-        </button>
+      <div class="flex flex-col items-end gap-1">
+        <div class="flex items-center border border-gray-300 rounded-lg">
+          <button
+            class="px-3 py-1 hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            :disabled="item.quantity <= 1"
+            @click="decreaseQuantity"
+          >
+            -
+          </button>
+          <span class="px-4 py-1 border-x border-gray-300 min-w-[50px] text-center">{{ item.quantity }}</span>
+          <button
+            class="px-3 py-1 hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            :disabled="isAtMaxQuantity"
+            @click="increaseQuantity"
+          >
+            +
+          </button>
+        </div>
+        <span v-if="isAtMaxQuantity" class="text-xs text-amber-600">
+          Max available
+        </span>
       </div>
 
       <p class="text-lg font-bold text-gray-900">
@@ -70,8 +76,20 @@ interface Props {
 const props = defineProps<Props>()
 const { updateQuantity, removeFromCart } = useCart()
 
+// Check if at maximum available quantity
+const isAtMaxQuantity = computed(() => {
+  const availableQuantity = props.item.product.availableQuantity ?? 0
+  return props.item.quantity >= availableQuantity
+})
+
 const increaseQuantity = () => {
-  updateQuantity(props.item.product.id, props.item.quantity + 1)
+  const availableQuantity = props.item.product.availableQuantity ?? 0
+  const newQuantity = props.item.quantity + 1
+  
+  // Don't allow exceeding available quantity
+  if (newQuantity <= availableQuantity) {
+    updateQuantity(props.item.product.id, newQuantity)
+  }
 }
 
 const decreaseQuantity = () => {
