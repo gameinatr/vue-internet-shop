@@ -66,6 +66,7 @@
 
 <script setup lang="ts">
 import type { Product } from '~/shared/api'
+import { useCart } from '~/entities/cart'
 
 interface Props {
   product: Product
@@ -73,6 +74,8 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const router = useRouter()
+const { addToCart } = useCart()
 
 const quantity = ref(1)
 
@@ -90,21 +93,24 @@ const increaseQuantity = () => {
 }
 
 const decreaseQuantity = () => {
-  if (quantity.value > 1) {
+  if (quantity.value > 0) {
     quantity.value--
   }
 }
 
-// Stub functions - to be implemented later
 const handleAddToCart = () => {
-  if (props.availableQuantity > 0) {
-    console.log(`Add to cart clicked - quantity: ${quantity.value}`)
+  if (props.availableQuantity > 0 && quantity.value > 0) {
+    addToCart(props.product, quantity.value)
+    // Show success feedback (could add toast notification here)
+    console.log(`Added ${quantity.value} x ${props.product.title} to cart`)
   }
 }
 
 const handleBuyNow = () => {
-  if (props.availableQuantity > 0) {
-    console.log(`Buy now clicked - quantity: ${quantity.value}`)
+  if (props.availableQuantity > 0 && quantity.value > 0) {
+    addToCart(props.product, quantity.value)
+    // Redirect to cart
+    router.push('/cart')
   }
 }
 </script>
