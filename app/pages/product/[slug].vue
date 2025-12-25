@@ -36,8 +36,8 @@
 
           <!-- Product Info & Actions -->
           <div>
-            <ProductInfo :product="product" />
-            <ProductActions :product="product" class="mt-6" />
+            <ProductInfo :product="product" :available-quantity="availableQuantity" />
+            <ProductActions :product="product" :available-quantity="availableQuantity" class="mt-6" />
           </div>
         </div>
 
@@ -80,6 +80,13 @@ if (error.value) {
     statusMessage: 'Product Not Found',
     fatal: true,
   })
+}
+
+// Generate random available quantity on server (0-10)
+// This simulates inventory availability - randomized on each visit
+const availableQuantity = ref(0)
+if (product.value) {
+  availableQuantity.value = Math.floor(Math.random() * 11)
 }
 
 // Set page metadata for SEO

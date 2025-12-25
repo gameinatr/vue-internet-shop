@@ -20,6 +20,20 @@
       <span class="text-4xl font-bold text-gray-900">${{ product.price }}</span>
     </div>
 
+    <!-- Availability Status -->
+    <div class="flex items-center gap-2">
+      <span
+        class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium"
+        :class="availableQuantity > 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
+      >
+        <span class="w-2 h-2 rounded-full" :class="availableQuantity > 0 ? 'bg-green-600' : 'bg-red-600'"></span>
+        {{ availableQuantity > 0 ? 'In Stock' : 'Out of Stock' }}
+      </span>
+      <span v-if="availableQuantity > 0" class="text-gray-600 text-sm">
+        ({{ availableQuantity }} available)
+      </span>
+    </div>
+
     <!-- Description -->
     <div class="border-t border-gray-200 pt-6">
       <h2 class="text-lg font-semibold text-gray-900 mb-3">Description</h2>
@@ -50,6 +64,7 @@ import type { Product } from '~/shared/api'
 
 interface Props {
   product: Product
+  availableQuantity: number
 }
 
 defineProps<Props>()
