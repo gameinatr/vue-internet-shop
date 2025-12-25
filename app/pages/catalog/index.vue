@@ -172,6 +172,11 @@ const filtersToQuery = (filters: FiltersType, page?: number): Record<string, str
   return query
 }
 
+// Scroll to top of page
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
 // Update URL when filters change
 const updateFilters = (newFilters: FiltersType) => {
   filters.value = newFilters
@@ -181,6 +186,9 @@ const updateFilters = (newFilters: FiltersType) => {
   router.push({
     query: filtersToQuery(newFilters),
   })
+  
+  // Scroll to top
+  scrollToTop()
 }
 
 // Update sorting
@@ -194,6 +202,9 @@ const updateSorting = (sortBy: string) => {
   router.push({
     query: filtersToQuery(filters.value, currentPage.value),
   })
+  
+  // Scroll to top
+  scrollToTop()
 }
 
 // Watch for page changes and update URL
@@ -201,5 +212,8 @@ watch(currentPage, (newPage) => {
   router.push({
     query: filtersToQuery(filters.value, newPage),
   })
+  
+  // Scroll to top
+  scrollToTop()
 })
 </script>
