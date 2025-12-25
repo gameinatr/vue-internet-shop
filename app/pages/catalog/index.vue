@@ -19,13 +19,15 @@
         <div class="flex-1">
           <!-- Sorting -->
           <ProductSorting
-            :total-products="products?.length || 0"
+            :total-products="sortedProducts?.length || 0"
             :view-mode="viewMode"
+            :sort-by="filters.sortBy || ''"
             @update:view-mode="viewMode = $event"
+            @update:sort-by="updateSorting"
           />
 
           <!-- Product List -->
-          <ProductList :products="products" :is-loading="isLoading" :error="error" />
+          <ProductList :products="sortedProducts" :is-loading="isLoading" :error="error" />
 
           <!-- Pagination -->
           <Pagination
@@ -76,6 +78,10 @@ const initializeFiltersFromURL = (): FiltersType => {
     filters.priceMax = Number(route.query.priceMax)
   }
   
+  if (route.query.sortBy) {
+    filters.sortBy = route.query.sortBy as FiltersType['sortBy']
+  }
+  
   return filters
 }
 
@@ -105,9 +111,29 @@ const { data: products, isLoading, error } = useQuery({
     }),
 })
 
+// Client-side sorting (API doesn't support sorting)
+const sortedProducts = computed(() => {
+  if (!products.value) return []
+  
+  const sorted = [...products.value]
+  
+  switch (filters.value.sortBy) {
+    case 'price-asc':
+      return sorted.sort((a, b) => a.price - b.price)
+    case 'price-desc':
+      return sorted.sort((a, b) => b.price - a.price)
+    case 'name-asc':
+      return sorted.sort((a, b) => a.title.localeCompare(b.title))
+    case 'name-desc':
+      return sorted.sort((a, b) => b.title.localeCompare(a.title))
+    default:
+      return sorted
+  }
+})
+
 // Note: Platzi API doesn't return total count, so we estimate pagination
 const totalPages = computed(() => {
-  if (!products.value || products.value.length < itemsPerPage) {
+  if (!sortedProducts.value || sortedProducts.value.length < itemsPerPage) {
     return currentPage.value
   }
   return currentPage.value + 1 // Show next page if current page is full
@@ -129,6 +155,10 @@ const filtersToQuery = (filters: FiltersType): Record<string, string | undefined
     query.priceMax = String(filters.priceMax)
   }
   
+  if (filters.sortBy) {
+    query.sortBy = filters.sortBy
+  }
+  
   return query
 }
 
@@ -140,6 +170,19 @@ const updateFilters = (newFilters: FiltersType) => {
   // Update URL without page reload
   router.push({
     query: filtersToQuery(newFilters),
+  })
+}
+
+// Update sorting
+const updateSorting = (sortBy: string) => {
+  filters.value = {
+    ...filters.value,
+    sortBy: sortBy || undefined,
+  }
+  
+  // Update URL without page reload
+  router.push({
+    query: filtersToQuery(filters.value),
   })
 }
 </script>

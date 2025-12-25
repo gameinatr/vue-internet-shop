@@ -77,6 +77,7 @@ export interface CatalogFilters {
   categoryId?: number
   priceMin?: number
   priceMax?: number
+  sortBy?: 'price-asc' | 'price-desc' | 'name-asc' | 'name-desc'
 }
 
 interface Props {
