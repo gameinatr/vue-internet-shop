@@ -42,9 +42,9 @@
 import { useQuery } from '@tanstack/vue-query'
 import { Header } from '~/widgets/header'
 import { Footer } from '~/widgets/footer'
-import { CatalogFilters } from '~/widgets/catalog-filters'
-import { ProductSorting } from '~/widgets/product-sorting'
-import { ProductList } from '~/widgets/product-list'
+import CatalogFilters from './CatalogFilters/ui/CatalogFilters.vue'
+import ProductSorting from './ProductSorting/ui/ProductSorting.vue'
+import ProductList from './ProductList/ui/ProductList.vue'
 import { Pagination } from '~/features/pagination'
 import { fetchProducts } from '~/shared/api'
 
