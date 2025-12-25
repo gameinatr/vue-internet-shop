@@ -13,6 +13,7 @@ export interface Product {
   }
   creationAt: string
   updatedAt: string
+  availableQuantity?: number // Added for inventory simulation
 }
 
 export interface FetchProductsOptions {
@@ -54,7 +55,15 @@ export const fetchProducts = async (options: FetchProductsOptions = {}): Promise
   if (!response.ok) {
     throw new Error('Failed to fetch products')
   }
-  return response.json()
+  
+  const products: Product[] = await response.json()
+  
+  // Add available quantity to each product
+  const { generateAvailableQuantity } = await import('~/shared/lib/generateQuantity')
+  return products.map(product => ({
+    ...product,
+    availableQuantity: generateAvailableQuantity(product.slug, product.category.id)
+  }))
 }
 
 export const fetchProductBySlug = async (slug: string): Promise<Product> => {
@@ -67,5 +76,13 @@ export const fetchProductBySlug = async (slug: string): Promise<Product> => {
     }
     throw new Error('Failed to fetch product')
   }
-  return response.json()
+  
+  const product: Product = await response.json()
+  
+  // Add available quantity to product
+  const { generateAvailableQuantity } = await import('~/shared/lib/generateQuantity')
+  return {
+    ...product,
+    availableQuantity: generateAvailableQuantity(product.slug, product.category.id)
+  }
 }

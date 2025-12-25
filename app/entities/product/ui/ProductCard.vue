@@ -21,15 +21,26 @@
       <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">
         {{ product.title }}
       </h3>
-      <div class="flex items-center gap-2 mb-2">
+      <div class="flex items-center justify-between gap-2 mb-2">
         <span class="text-lg font-bold text-gray-900">${{ product.price }}</span>
+        <span
+          v-if="product.availableQuantity !== undefined"
+          class="text-xs px-2 py-1 rounded-full"
+          :class="product.availableQuantity > 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
+        >
+          {{ product.availableQuantity > 0 ? 'In Stock' : 'Out of Stock' }}
+        </span>
       </div>
       <slot name="actions">
         <button
-          class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+          class="w-full py-2 rounded transition"
+          :class="isAvailable 
+            ? 'bg-blue-600 text-white hover:bg-blue-700' 
+            : 'bg-gray-300 text-gray-500 cursor-not-allowed'"
+          :disabled="!isAvailable"
           @click.prevent="handleAddToCart"
         >
-          Add to Cart
+          {{ isAvailable ? 'Add to Cart' : 'Out of Stock' }}
         </button>
       </slot>
     </div>
@@ -38,15 +49,25 @@
 
 <script setup lang="ts">
 import type { Product } from '~/shared/api'
+import { useCart } from '~/entities/cart'
 
 interface Props {
   product: Product
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+const { addToCart } = useCart()
 
-// Stub function for add to cart
+// Check if product is available
+const isAvailable = computed(() => {
+  return props.product.availableQuantity !== undefined && props.product.availableQuantity > 0
+})
+
+// Add to cart function
 const handleAddToCart = () => {
-  console.log('Add to cart clicked - stub')
+  if (isAvailable.value) {
+    addToCart(props.product, 1)
+    console.log(`Added ${props.product.title} to cart`)
+  }
 }
 </script>

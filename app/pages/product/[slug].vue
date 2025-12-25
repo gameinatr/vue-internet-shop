@@ -63,10 +63,13 @@ const route = useRoute()
 const slug = route.params.slug as string
 
 // Fetch product on the server for SSR/SEO
-const { data: product, error } = await useFetch<Product>(
-  `https://api.escuelajs.co/api/v1/products/slug/${slug}`,
+const { data: product, error } = await useAsyncData(
+  `product-${slug}`,
+  async () => {
+    const { fetchProductBySlug } = await import('~/shared/api')
+    return fetchProductBySlug(slug)
+  },
   {
-    key: `product-${slug}`,
     getCachedData(key) {
       return useNuxtApp().payload.data[key] || useNuxtApp().static.data[key]
     },
@@ -82,12 +85,8 @@ if (error.value) {
   })
 }
 
-// Generate random available quantity on server (0-10)
-// This simulates inventory availability - randomized on each visit
-const availableQuantity = ref(0)
-if (product.value) {
-  availableQuantity.value = Math.floor(Math.random() * 11)
-}
+// Get available quantity from product data (generated consistently based on slug)
+const availableQuantity = computed(() => product.value?.availableQuantity ?? 0)
 
 // Set page metadata for SEO
 useHead(() => ({

@@ -33,10 +33,10 @@
     <!-- Add to Cart Button -->
     <button
       class="w-full py-4 rounded-lg font-semibold transition flex items-center justify-center gap-2"
-      :class="availableQuantity > 0 
+      :class="availableQuantity > 0 && quantity > 0
         ? 'bg-blue-600 text-white hover:bg-blue-700' 
         : 'bg-gray-300 text-gray-500 cursor-not-allowed'"
-      :disabled="availableQuantity === 0"
+      :disabled="availableQuantity === 0 || quantity === 0"
       @click="handleAddToCart"
     >
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,18 +48,6 @@
         />
       </svg>
       {{ availableQuantity > 0 ? 'Add to Cart' : 'Out of Stock' }}
-    </button>
-
-    <!-- Buy Now Button -->
-    <button
-      class="w-full py-4 rounded-lg font-semibold transition"
-      :class="availableQuantity > 0 
-        ? 'border-2 border-blue-600 text-blue-600 hover:bg-blue-50' 
-        : 'border-2 border-gray-300 text-gray-500 cursor-not-allowed'"
-      :disabled="availableQuantity === 0"
-      @click="handleBuyNow"
-    >
-      {{ availableQuantity > 0 ? 'Buy Now' : 'Unavailable' }}
     </button>
   </div>
 </template>
@@ -74,7 +62,6 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const router = useRouter()
 const { addToCart } = useCart()
 
 const quantity = ref(1)
@@ -103,14 +90,6 @@ const handleAddToCart = () => {
     addToCart(props.product, quantity.value)
     // Show success feedback (could add toast notification here)
     console.log(`Added ${quantity.value} x ${props.product.title} to cart`)
-  }
-}
-
-const handleBuyNow = () => {
-  if (props.availableQuantity > 0 && quantity.value > 0) {
-    addToCart(props.product, quantity.value)
-    // Redirect to cart
-    router.push('/cart')
   }
 }
 </script>
