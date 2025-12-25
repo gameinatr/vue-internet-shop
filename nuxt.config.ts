@@ -30,5 +30,11 @@ export default defineNuxtConfig({
   image: {
     domains: ['cdn.dummyjson.com'],
     format: ['webp', 'avif'],
-  }
+  },
+
+  vite: {
+    css: {
+      devSourcemap: true,
+    },
+  },
 })
