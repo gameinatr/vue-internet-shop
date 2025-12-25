@@ -8,7 +8,7 @@
       <div class="flex gap-8">
         <!-- Left Sidebar - Filters -->
         <div class="w-64 flex-shrink-0">
-          <CatalogFilters />
+          <CatalogFilters :categories="categories || []" />
         </div>
 
         <!-- Main Content -->
@@ -47,12 +47,24 @@ import ProductSorting from './ProductSorting/ui/ProductSorting.vue'
 import ProductList from './ProductList/ui/ProductList.vue'
 import { Pagination } from '~/features/pagination'
 import { fetchProducts } from '~/shared/api'
+import type { Category } from '~/shared/api'
 
 const currentPage = ref(1)
 const viewMode = ref<'grid' | 'list'>('grid')
 const itemsPerPage = 9
 
-// Fetch products with pagination
+// Fetch categories on the server for SSR/SSG
+const { data: categories } = await useFetch<Category[]>(
+  'https://dummyjson.com/products/categories',
+  {
+    key: 'catalog-categories',
+    getCachedData(key) {
+      return useNuxtApp().payload.data[key] || useNuxtApp().static.data[key]
+    },
+  }
+)
+
+// Fetch products with pagination (client-side)
 const { data, isLoading, error } = useQuery({
   queryKey: ['catalog-products', currentPage],
   queryFn: () => fetchProducts(itemsPerPage),
