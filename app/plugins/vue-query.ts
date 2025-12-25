@@ -5,8 +5,11 @@ export default defineNuxtPlugin(nuxtApp => {
     queryClientConfig: {
       defaultOptions: {
         queries: {
-          staleTime: 1000 * 60 * 5, // 5 minutes
-          refetchOnWindowFocus: false,
+          staleTime: 1000 * 60 * 5, // 5 minutes - data is considered fresh
+          cacheTime: 1000 * 60 * 10, // 10 minutes - cache persists in memory
+          refetchOnWindowFocus: false, // Don't refetch when window regains focus
+          refetchOnReconnect: false, // Don't refetch on network reconnect
+          retry: 1, // Retry failed requests once
         },
       },
     },
