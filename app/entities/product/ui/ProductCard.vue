@@ -1,5 +1,8 @@
 <template>
-  <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition">
+  <NuxtLink
+    :to="`/product/${product.slug}`"
+    class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition block"
+  >
     <div class="aspect-square bg-gray-100 relative">
       <NuxtImg
         :src="product.images[0]"
@@ -24,12 +27,13 @@
       <slot name="actions">
         <button
           class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+          @click.prevent="handleAddToCart"
         >
           Add to Cart
         </button>
       </slot>
     </div>
-  </div>
+  </NuxtLink>
 </template>
 
 <script setup lang="ts">
@@ -40,4 +44,9 @@ interface Props {
 }
 
 defineProps<Props>()
+
+// Stub function for add to cart
+const handleAddToCart = () => {
+  console.log('Add to cart clicked - stub')
+}
 </script>
