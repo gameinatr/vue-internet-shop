@@ -87,6 +87,11 @@ const initializeFiltersFromURL = (): FiltersType => {
 
 const filters = ref<FiltersType>(initializeFiltersFromURL())
 
+// Initialize page from URL
+if (route.query.page) {
+  currentPage.value = Number(route.query.page)
+}
+
 // Fetch categories on the server for SSR/SSG
 const { data: categories } = await useFetch<Category[]>(
   'https://api.escuelajs.co/api/v1/categories',
@@ -139,8 +144,8 @@ const totalPages = computed(() => {
   return currentPage.value + 1 // Show next page if current page is full
 })
 
-// Convert filters object to URL query params
-const filtersToQuery = (filters: FiltersType): Record<string, string | undefined> => {
+// Convert filters object to URL query params (including page)
+const filtersToQuery = (filters: FiltersType, page?: number): Record<string, string | undefined> => {
   const query: Record<string, string | undefined> = {}
   
   if (filters.categoryId !== undefined) {
@@ -157,6 +162,11 @@ const filtersToQuery = (filters: FiltersType): Record<string, string | undefined
   
   if (filters.sortBy) {
     query.sortBy = filters.sortBy
+  }
+  
+  // Add page to URL if not page 1
+  if (page && page > 1) {
+    query.page = String(page)
   }
   
   return query
@@ -182,7 +192,14 @@ const updateSorting = (sortBy: string) => {
   
   // Update URL without page reload
   router.push({
-    query: filtersToQuery(filters.value),
+    query: filtersToQuery(filters.value, currentPage.value),
   })
 }
+
+// Watch for page changes and update URL
+watch(currentPage, (newPage) => {
+  router.push({
+    query: filtersToQuery(filters.value, newPage),
+  })
+})
 </script>

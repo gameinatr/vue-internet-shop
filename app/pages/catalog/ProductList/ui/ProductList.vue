@@ -1,7 +1,17 @@
 <template>
   <div>
     <div v-if="isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div v-for="i in 9" :key="i" class="bg-gray-200 animate-pulse rounded-lg h-96"></div>
+      <div v-for="i in 9" :key="i" class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        <!-- Image skeleton -->
+        <div class="aspect-square bg-gray-200 animate-pulse"></div>
+        <!-- Content skeleton -->
+        <div class="p-4 space-y-3">
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
+          <div class="h-6 bg-gray-200 rounded w-1/2 animate-pulse"></div>
+          <div class="h-10 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+      </div>
     </div>
 
     <div v-else-if="error" class="text-center py-12">
