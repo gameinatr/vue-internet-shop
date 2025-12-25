@@ -19,7 +19,7 @@
     <main>
       <HeroSection />
       <RecommendedProducts />
-      <CategoriesSection />
+      <CategoriesSection :categories="categories || []" />
       <PartnersInfo />
     </main>
 
@@ -32,5 +32,21 @@
 </template>
 
 <script setup lang="ts">
-// Home page with Hero, Recommended Products, Categories, and Partners sections
+interface Category {
+  slug: string
+  name: string
+  url: string
+}
+
+// Fetch categories on the server for SSR/SSG
+const { data: categories } = await useFetch<Category[]>(
+  'https://dummyjson.com/products/categories',
+  {
+    key: 'categories',
+    // Cache for 1 hour
+    getCachedData(key) {
+      return useNuxtApp().payload.data[key] || useNuxtApp().static.data[key]
+    },
+  }
+)
 </script>

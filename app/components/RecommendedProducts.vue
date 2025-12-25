@@ -25,10 +25,14 @@
           class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition"
         >
           <div class="aspect-square bg-gray-100 relative">
-            <img
+            <NuxtImg
               :src="product.thumbnail"
               :alt="product.title"
               class="w-full h-full object-cover"
+              loading="lazy"
+              width="300"
+              height="300"
+              format="webp"
             />
             <div
               v-if="product.discountPercentage"
@@ -63,6 +67,9 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
 
+// This component fetches data on the client side only
+// Recommended products are personalized per user and may take time to calculate
+
 interface Product {
   id: number
   title: string
@@ -79,6 +86,9 @@ interface ProductsResponse {
 const { data, isLoading, error } = useQuery({
   queryKey: ['products', 'recommended'],
   queryFn: async (): Promise<ProductsResponse> => {
+    // Artificial 5-second delay to simulate personalized recommendation calculation
+    await new Promise(resolve => setTimeout(resolve, 5000))
+    
     const response = await fetch('https://dummyjson.com/products?limit=10')
     if (!response.ok) {
       throw new Error('Failed to fetch products')

@@ -4,7 +4,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   
   modules: [
-    '@nuxt/eslint'
+    '@nuxt/eslint',
+    '@nuxt/image'
   ],
 
   css: ['~/assets/css/main.css'],
@@ -18,5 +19,16 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
     typeCheck: false
+  },
+
+  // Enable SSG for static pages
+  routeRules: {
+    '/': { prerender: true },
+  },
+
+  // Configure image optimization
+  image: {
+    domains: ['cdn.dummyjson.com'],
+    format: ['webp', 'avif'],
   }
 })
